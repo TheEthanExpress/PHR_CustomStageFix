@@ -1,0 +1,101 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>PHR_CustomStageFix</AssemblyName>
+    <RootNamespace>PhrCustomStageFix</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>0.1.0</Version>
+    <GameDir>D:\Sonic Fan Games\Project Hero Rewired 1.1</GameDir>
+    <BepInExCore>$(GameDir)\BepInEx\core</BepInExCore>
+    <InteropDir>$(GameDir)\BepInEx\interop</InteropDir>
+    <DotNetDir>$(GameDir)\dotnet</DotNetDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Exact .NET 6.0.7 BCL shipped with BepInEx 6 -->
+    <Reference Include="$(DotNetDir)\System.Private.CoreLib.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(DotNetDir)\System.Runtime.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(DotNetDir)\System.Collections.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(DotNetDir)\System.Linq.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(DotNetDir)\System.IO.FileSystem.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(DotNetDir)\System.Runtime.Extensions.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(DotNetDir)\System.Console.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(DotNetDir)\mscorlib.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(DotNetDir)\netstandard.dll">
+      <Private>false</Private>
+    </Reference>
+
+    <!-- BepInEx 6 IL2CPP -->
+    <Reference Include="$(BepInExCore)\BepInEx.Core.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(BepInExCore)\BepInEx.Unity.Common.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(BepInExCore)\BepInEx.Unity.IL2CPP.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(BepInExCore)\Il2CppInterop.Runtime.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(BepInExCore)\Il2CppInterop.Common.dll">
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Game & Unity IL2CPP Interop Assemblies -->
+    <Reference Include="$(InteropDir)\Assembly-CSharp.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(InteropDir)\Rewired_Core.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(InteropDir)\Il2Cppmscorlib.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(InteropDir)\UnityEngine.CoreModule.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(InteropDir)\UnityEngine.PhysicsModule.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(InteropDir)\UnityEngine.InputLegacyModule.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(InteropDir)\UnityEngine.AnimationModule.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(InteropDir)\UnityEngine.IMGUIModule.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(InteropDir)\UnityEngine.AudioModule.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(InteropDir)\UnityEngine.UIModule.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(InteropDir)\UnityEngine.TextRenderingModule.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
