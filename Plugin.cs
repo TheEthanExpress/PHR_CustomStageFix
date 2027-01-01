@@ -10,7 +10,7 @@ namespace PhrCustomStageFix
     {
         public const string PluginGuid = "com.phr.customstagefix";
         public const string PluginName = "PHR Custom Stage Fix";
-        public const string PluginVersion = "0.3.0";
+        public const string PluginVersion = "0.3.1";
 
         internal static ManualLogSource LogSource { get; private set; }
         internal static bool DebugLogging { get; private set; }

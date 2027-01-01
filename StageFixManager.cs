@@ -120,13 +120,13 @@ namespace PhrCustomStageFix
 
             try
             {
+                // ClearFade() stops the fader Animator, forces its CanvasGroup alpha to 0
+                // and clears isBlack. Setting faderGroup.alpha directly is not enough,
+                // because the Animator keeps driving the alpha back to 1 (black screen
+                // after a death respawn).
                 ScreenFader sf = ScreenFader.BlackFader;
                 if (sf != null)
-                {
-                    sf.isBlack = false;
-                    if (sf.faderGroup != null)
-                        sf.faderGroup.alpha = 0f;
-                }
+                    sf.ClearFade();
             }
             catch { }
         }
