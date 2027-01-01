@@ -78,6 +78,7 @@ namespace PhrCustomStageFix
                 if (p == null || !p.isActiveAndEnabled || p.physics == null) return;
 
                 Physics.autoSimulation = true;
+                DismissStuckLoadingOverlay();
                 _restoreCount++;
                 if (_restoreCount <= 3 || Time.unscaledTime >= _nextDebugLog)
                 {
@@ -89,6 +90,45 @@ namespace PhrCustomStageFix
             {
                 if (Plugin.DebugLogging) Plugin.LogSource?.LogError("LateUpdate error: " + ex);
             }
+        }
+        /// <summary>
+        /// The native stage loader normally calls LoadingScreen.StopLoading() when it unfreezes,
+        /// but that final step is skipped on the same restarts where autoSimulation is left off.
+        /// Clear the loading overlay together with restoring physics so the playable stage is visible.
+        /// </summary>
+        private static void DismissStuckLoadingOverlay()
+        {
+            try
+            {
+                LoadingScreen ls = LoadingScreen.Instance;
+                if (ls != null)
+                {
+                    ls.IsLoading = false;
+                    ls.IsLoadingSimple = false;
+                    ls.IsLoadingBlackFader = false;
+                    ls.IsLoadingAssetBundle = false;
+                    ls.IsTransitioning = false;
+                    if (ls.canvasGroup != null)
+                    {
+                        ls.canvasGroup.alpha = 0f;
+                        ls.canvasGroup.blocksRaycasts = false;
+                        ls.canvasGroup.interactable = false;
+                    }
+                }
+            }
+            catch { }
+
+            try
+            {
+                ScreenFader sf = ScreenFader.BlackFader;
+                if (sf != null)
+                {
+                    sf.isBlack = false;
+                    if (sf.faderGroup != null)
+                        sf.faderGroup.alpha = 0f;
+                }
+            }
+            catch { }
         }
     }
 }

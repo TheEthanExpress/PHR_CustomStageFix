@@ -11,7 +11,7 @@ Cause: the custom stage loader disables `Physics.autoSimulation` while loading a
 ## What it does
 
 - Watches active custom bundle stages after they finish loading.
-- If gameplay is active (not paused/frozen, stage loaded) but `Physics.autoSimulation` is still off, it turns simulation back on and logs `Restored Physics.autoSimulation on '<scene>'`.
+- If gameplay is active (not paused/frozen, stage loaded) but `Physics.autoSimulation` is still off, it turns simulation back on and also dismisses the loading-screen overlay that the skipped native unfreeze step would normally clear. Logs `Restored Physics.autoSimulation on '<scene>'`.
 - Does nothing on built-in stages, hubs, or while a stage is loading/frozen.
 
 ## Installation
